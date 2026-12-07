@@ -1,5 +1,5 @@
 <?php
-// phpcs:ignoreFile -- Pre-existing WPCS/VIP debt; PRC-1017 only changes the Markdown for Agents requirement and comments.
+// phpcs:ignoreFile -- Pre-existing WPCS/VIP debt.
 /**
  * Rewrite Rules for Content Endpoints
  *
@@ -12,7 +12,7 @@ namespace PRC\Platform\PDF_Extraction;
  * Handles custom rewrite rules for extracted content endpoints.
  *
  * Supported endpoints:
- *  - /parent-slug/{url_slug} - Markdown with frontmatter (via prc-markdown-for-agents)
+ *  - /parent-slug/{url_slug} - Markdown with frontmatter (via Content for Agents)
  *  - /parent-slug/text       - Plain text (via template-text.php)
  *
  * The URL slug is filterable via prc_pdf_extraction_url_slug (default: extraction).
@@ -42,10 +42,9 @@ class Rewrite_Rules {
 	 * Maybe intercept extraction request.
 	 *
 	 * Intercepts requests early and checks if the URL ends with /{url_slug} or /text.
-	 * For /{url_slug}, delegates to the Markdown for Agents stack (the PRC plugin, or VIP Content for
-	 * Agents with PRC Bridge) through Markdown_Response::serve, which produces
-	 * standardized markdown with YAML frontmatter. Falls back to the legacy template
-	 * if neither is loaded.
+	 * For /{url_slug}, delegates to Content for Agents through
+	 * Markdown_Response::serve, which produces standardized markdown with YAML
+	 * frontmatter. Falls back to the legacy template when the base plugin is not loaded.
 	 * For /text, loads the plain-text template directly.
 	 *
 	 * @param \WP $wp Current WordPress environment instance.
@@ -86,14 +85,14 @@ class Rewrite_Rules {
 	}
 
 	/**
-	 * Serve the extraction post as markdown through the Markdown for Agents stack.
+	 * Serve the extraction post as markdown through Content for Agents.
 	 *
 	 * Looks up the child extraction post for the given parent and calls
 	 * Markdown_Response::serve() which produces a standardized response with
 	 * YAML frontmatter, Content-Signal, X-Markdown-Tokens, and Vary headers.
 	 *
 	 * Falls back to the legacy template-extraction.php if neither the PRC plugin nor
-	 * VIP Content for Agents with PRC Bridge is loaded.
+	 * VIP Content for Agents with PRC LLMs.txt is loaded.
 	 *
 	 * @param int $parent_post_id Parent post ID.
 	 */
@@ -119,12 +118,12 @@ class Rewrite_Rules {
 
 		$extraction_post = $extraction_posts[0];
 
-		if ( class_exists( 'PRC\Platform\Markdown_For_Agents\Markdown_Response' ) ) {
-			\PRC\Platform\Markdown_For_Agents\Markdown_Response::serve( $extraction_post );
+		if ( class_exists( 'Content_For_Agents\Markdown_Response' ) ) {
+			\Content_For_Agents\Markdown_Response::serve( $extraction_post );
 			// serve() calls exit; this line is never reached.
 		}
 
-		// Fallback: no Markdown for Agents stack is loaded.
+		// Fallback: the Content for Agents base plugin is not loaded.
 		set_query_var( 'extraction_post', $parent_post_id );
 		$template_file = PRC_PDF_EXTRACTION_DIR . '/includes/templates/template-extraction.php';
 

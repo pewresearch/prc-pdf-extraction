@@ -1,5 +1,5 @@
 <?php
-// phpcs:ignoreFile -- Pre-existing WPCS/VIP debt; PRC-1017 only changes the Markdown for Agents requirement and comments.
+// phpcs:ignoreFile -- Pre-existing WPCS/VIP debt.
 /**
  * Plugin bootstrap class
  *
@@ -55,7 +55,7 @@ class Bootstrap {
 		require_once PRC_PDF_EXTRACTION_DIR . '/includes/class-rewrite-rules.php';
 		require_once PRC_PDF_EXTRACTION_DIR . '/includes/class-sitemap-integration.php';
 		require_once PRC_PDF_EXTRACTION_DIR . '/includes/class-content-discovery.php';
-		require_once PRC_PDF_EXTRACTION_DIR . '/includes/class-markdown-for-agents-integration.php';
+		require_once PRC_PDF_EXTRACTION_DIR . '/includes/class-content-for-agents-integration.php';
 
 		// OCR Infrastructure
 		require_once PRC_PDF_EXTRACTION_DIR . '/includes/ocr/infrastructure/interface-http-client.php';
@@ -122,14 +122,13 @@ class Bootstrap {
 		// Register content discovery (meta tags, JSON-LD, robots.txt)
 		$content_discovery = new Content_Discovery( $this->get_loader() );
 
-		if ( class_exists( 'PRC\Platform\Markdown_For_Agents\LLMs_Txt' ) ) {
+		if ( class_exists( 'PRC\Platform\Llms_Txt\LLMs_Txt' ) ) {
 			require_once PRC_PDF_EXTRACTION_DIR . '/includes/class-llms-txt-section.php';
 			new Llms_Txt_Section( $this->get_loader() );
 		}
 
-		// Wire up the Markdown for Agents integration when the PRC plugin, or VIP Content for Agents with PRC Bridge, is loaded.
-		if ( class_exists( 'PRC\Platform\Markdown_For_Agents\Markdown_Response' ) ) {
-			new Markdown_For_Agents_Integration( $this->get_loader() );
+		if ( defined( 'CONTENT_FOR_AGENTS_FILE' ) ) {
+			new Content_For_Agents_Integration( $this->get_loader() );
 		}
 
 		// OCR Orchestrator is registered but doesn't need loader.

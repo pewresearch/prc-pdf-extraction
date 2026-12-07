@@ -9,14 +9,14 @@ declare( strict_types=1 );
 
 namespace PRC\Platform\PDF_Extraction;
 
-use PRC\Platform\Markdown_For_Agents\LLMs_Txt;
+use PRC\Platform\Llms_Txt\LLMs_Txt;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * Contributes the Topline extractions section to prc_markdown_for_agents_llms_txt_sections.
+ * Contributes the Topline extractions section to content_for_agents_llms_txt_sections.
  */
 class Llms_Txt_Section {
 
@@ -27,8 +27,8 @@ class Llms_Txt_Section {
 	 */
 	public function __construct( Loader $loader ) {
 		unset( $loader );
-		add_post_type_support( Content_Type::get_post_type(), 'prc-markdown-for-agents-llms-txt' );
-		add_filter( 'prc_markdown_for_agents_llms_txt_sections', array( $this, 'register_section' ) );
+		add_post_type_support( Content_Type::get_post_type(), 'content-for-agents-llms-txt' );
+		add_filter( 'content_for_agents_llms_txt_sections', array( $this, 'register_section' ) );
 	}
 
 	/**
@@ -51,6 +51,8 @@ class Llms_Txt_Section {
 	}
 
 	/**
+	 * Build the topline extractions section.
+	 *
 	 * @return array<string, mixed>
 	 */
 	private function build_section_descriptor(): array {
@@ -78,6 +80,9 @@ class Llms_Txt_Section {
 	}
 
 	/**
+	 * Get the newest published topline extractions.
+	 *
+	 * @param int $limit Maximum number of extractions.
 	 * @return array<int, array{title: string, url: string, date: string}>
 	 */
 	private function get_extractions( int $limit ): array {

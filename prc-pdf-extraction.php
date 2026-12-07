@@ -1,5 +1,5 @@
 <?php
-// phpcs:ignoreFile -- Pre-existing WPCS/VIP debt; PRC-1017 only changes the Markdown for Agents requirement and comments.
+// phpcs:ignoreFile -- Pre-existing WPCS/VIP debt.
 /**
  * PRC PDF Extraction
  *
