@@ -3,7 +3,7 @@
         'name' => 'prc/pdf-extraction',
         'pretty_version' => 'dev-trunk',
         'version' => 'dev-trunk',
-        'reference' => 'd7279614ed8f35fb8479c877a7cd091dacbaf4d5',
+        'reference' => '649ca51edfb07a64f6db869cbec6677f4e2fce96',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'prc/pdf-extraction' => array(
             'pretty_version' => 'dev-trunk',
             'version' => 'dev-trunk',
-            'reference' => 'd7279614ed8f35fb8479c877a7cd091dacbaf4d5',
+            'reference' => '649ca51edfb07a64f6db869cbec6677f4e2fce96',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
